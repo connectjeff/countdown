@@ -62,8 +62,12 @@ classdef GameView < handle
             g = uigridlayout(app.UIFigure,[8 1]);
             g.RowHeight = {50,30,68,90,55,80,'1x',44};
             g.Padding = [22 18 22 18]; g.RowSpacing = 8; g.BackgroundColor = c.board;
-            title = uilabel(g,'Text','C O U N T D O W N','FontSize',27, ...
-                'FontWeight','bold','FontColor',c.white,'HorizontalAlignment','center'); title.Layout.Row=1;
+            top = uigridlayout(g,[1 2]); top.Layout.Row=1; top.BackgroundColor=c.board;
+            top.Padding=[0 0 0 0]; top.ColumnWidth={'1x',160};
+            title = uilabel(top,'Text','C O U N T D O W N','FontSize',27, ...
+                'FontWeight','bold','FontColor',c.white,'HorizontalAlignment','center'); title.Layout.Column=1;
+            switcher = uidropdown(top,'Items',{'Numbers','Letters'},'Value','Numbers', ...
+                'Tooltip','Choose a game','ValueChangedFcn',@(~,~) app.openLetters()); switcher.Layout.Column=2;
             app.PhaseLabel = uilabel(g,'FontSize',13,'FontWeight','bold', ...
                 'FontColor',c.gold,'HorizontalAlignment','center'); app.PhaseLabel.Layout.Row=2;
             header = uigridlayout(g,[1 3]); header.Layout.Row=3; header.ColumnWidth={'1x','1x','1x'};
@@ -182,6 +186,9 @@ classdef GameView < handle
                 end
                 app.ClockAudio = [];
             end
+        end
+        function openLetters(app)
+            countdownLetters(); delete(app);
         end
         function reset(app)
             app.stopAudio();

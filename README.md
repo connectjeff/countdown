@@ -1,8 +1,8 @@
-# Countdown numbers game for MATLAB
+# Countdown games for MATLAB
 
-A MATLAB-only game inspired by the numbers round of the television show *Countdown*. Choose six numbers, race a 30-second clock, and see how close your calculation comes to a randomly selected target.
+MATLAB-only games inspired by the numbers and letters rounds of the television show *Countdown*. Use the game selector at the top of either board to switch between them.
 
-## How to play
+## How to play: numbers
 
 1. Choose how many **large numbers** to use, from 0 to 4, and select **Reveal numbers**. The remaining tiles are small numbers. The six tiles appear one at a time from right to left, followed by a target from 100 to 999.
 2. Select **Start clock**. While the 30-second clock runs, type or edit one calculation in the answer field. For example, `(100 - 25) * 7 + 3` uses the numbers 100, 25, 7, and 3 to make 528.
@@ -17,6 +17,15 @@ Use the numbers on the board at most once each; you do not need to use every til
 | 1–5 | 7 |
 | 6–10 | 5 |
 | More than 10 | 0 |
+
+## How to play: letters
+
+1. Choose **Letters** in the game selector. Click **Vowel** or **Consonant** for each of the nine tiles. The game requires 3–5 vowels and 4–6 consonants and reveals each choice immediately.
+2. Select **Start clock** and type your longest word before the 30 seconds expire. Use each displayed letter no more than once.
+3. At zero, the app checks the word against the selected word list and displays the score and all longest words it found. A valid word earns one point per letter, or 18 points for nine letters. Invalid or blank words score zero.
+4. Select **New round** to play again, or choose **Numbers** in the game selector to switch games.
+
+The default list is the public-domain **ENABLE** word-game list. It is a North American list, not Oxford or the show's official dictionary: acceptance, spelling and inflections can differ, and the longest results are only best within the selected list. See [ENABLE attribution](assets/ENABLE-ATTRIBUTION.md). To use another lawfully obtained list, choose **Choose word list** and select a UTF-8 text file containing one word per line. Include all acceptable inflected forms; the app judges the list's words as written and does not implement the show's full dictionary rules. Do not commit a proprietary list to the public repository.
 
 ## Requirements and starting the game
 
@@ -38,7 +47,7 @@ The solver uses MATLAB's `backgroundPool` and `parfeval`. According to [MathWork
 
 The app is written in MATLAB `.m` files, with no App Designer `.mlapp` file or web interface. Its `uifigure` interface uses grid layouts, timers to reveal the number tiles and update the clock, and `audioplayer` for the clock effect. The game model handles tile selection, arithmetic rules, scoring, and the solution search; a view model manages the round's state; and a view builds and updates the controls.
 
-The answer parser accepts the arithmetic operators above without executing arbitrary MATLAB code. A background search explores legal combinations of the selected tiles, keeping the interface responsive while looking for an exact or closest result. The code, tests, and documentation are stored as text files suitable for version control.
+The numbers answer parser accepts the arithmetic operators above without executing arbitrary MATLAB code. For letters, separate shuffled, frequency-weighted vowel and consonant piles supply the tiles, and a background word-list search finds all longest eligible words. A background search explores legal combinations of the selected tiles, keeping the interface responsive while looking for an exact or closest result. The code, tests, and documentation are stored as text files suitable for version control.
 
 The clock effect is a tempo-adjusted version of [Game Show Countdown Timer](https://soundza.com/sound/game-show-countdown-timer), distributed by Soundza. See the [audio attribution and license notice](assets/README.md) for its source and separate terms.
 
@@ -50,4 +59,4 @@ This project is not affiliated with or endorsed by the show's creators, producer
 
 ## License
 
-The project code and documentation are available under the [MIT License](LICENSE). The bundled audio is provided under separate [Soundza terms](assets/SOUNDZA-LICENSE.txt), not the MIT License.
+The project code and documentation are available under the [MIT License](LICENSE). The bundled audio is provided under separate [Soundza terms](assets/SOUNDZA-LICENSE.txt), not the MIT License. The [ENABLE word list](assets/ENABLE-ATTRIBUTION.md) is public domain.
