@@ -10,6 +10,9 @@ classdef GameView < handle
         TileLabels
         TargetLabel
         ClockLabel
+        ClockHand
+        TargetPreview = 0
+        RollCount = 0
         PhaseLabel
         MessageLabel
         SolutionLabel
@@ -58,24 +61,27 @@ classdef GameView < handle
             c = struct('board',[0.035 0.12 0.36], 'tile',[0.13 0.29 0.65], ...
                 'white',[1 1 1], 'gold',[1 0.80 0.34]);
             app.UIFigure = uifigure('Name','Countdown — Numbers Game', ...
-                'Position',[100 100 1000 740], 'CloseRequestFcn',@(~,~) delete(app));
+                'Position',[100 100 1000 800], 'CloseRequestFcn',@(~,~) delete(app));
             g = uigridlayout(app.UIFigure,[8 1]);
-            g.RowHeight = {50,30,68,90,55,80,'1x',44};
+            g.RowHeight = {50,30,105,90,55,80,'1x',44};
             g.Padding = [22 18 22 18]; g.RowSpacing = 8; g.BackgroundColor = c.board;
             top = uigridlayout(g,[1 2]); top.Layout.Row=1; top.BackgroundColor=c.board;
             top.Padding=[0 0 0 0]; top.ColumnWidth={'1x',160};
             title = uilabel(top,'Text','C O U N T D O W N','FontSize',27, ...
                 'FontWeight','bold','FontColor',c.white,'HorizontalAlignment','center'); title.Layout.Column=1;
-            switcher = uidropdown(top,'Items',{'Numbers','Letters'},'Value','Numbers', ...
-                'Tooltip','Choose a game','ValueChangedFcn',@(~,~) app.openLetters()); switcher.Layout.Column=2;
+            switcher = uidropdown(top,'Items',{'Numbers','Letters','Match'},'Value','Numbers', ...
+                'Tooltip','Choose a game','ValueChangedFcn',@(~,e) app.switchGame(e.Value)); switcher.Layout.Column=2;
             app.PhaseLabel = uilabel(g,'FontSize',13,'FontWeight','bold', ...
                 'FontColor',c.gold,'HorizontalAlignment','center'); app.PhaseLabel.Layout.Row=2;
             header = uigridlayout(g,[1 3]); header.Layout.Row=3; header.ColumnWidth={'1x','1x','1x'};
             header.BackgroundColor=c.board; header.Padding=[0 0 0 0];
             app.TargetLabel = uilabel(header,'Text','TARGET   —','FontSize',25,'FontWeight','bold', ...
                 'FontColor',c.white,'HorizontalAlignment','center'); app.TargetLabel.Layout.Column=2;
-            app.ClockLabel = uilabel(header,'Text','00:30','FontSize',24,'FontWeight','bold', ...
-                'FontColor',c.gold,'HorizontalAlignment','right'); app.ClockLabel.Layout.Column=3;
+            clockgrid=uigridlayout(header,[1 2]); clockgrid.Layout.Column=3; clockgrid.Padding=[0 0 0 0];
+            clockgrid.ColumnWidth={'1x',70}; clockgrid.BackgroundColor=c.board;
+            app.ClockHand=Countdown.Components.Clock.create(clockgrid); app.ClockHand.Parent.Layout.Column=1;
+            app.ClockLabel = uilabel(clockgrid,'Text','00:30','FontSize',20,'FontWeight','bold', ...
+                'FontColor',c.gold,'HorizontalAlignment','right'); app.ClockLabel.Layout.Column=2;
             tiles = uigridlayout(g,[1 6]); tiles.Layout.Row=4; tiles.BackgroundColor=c.board;
             tiles.Padding=[0 0 0 0]; tiles.ColumnSpacing=8;
             app.TileLabels = gobjects(1,6);
@@ -108,8 +114,11 @@ classdef GameView < handle
             if isempty(app.UIFigure) || ~isvalid(app.UIFigure); return; end
             vm=app.VM; phase=vm.Phase;
             app.PhaseLabel.Text=upper(['CHOOSE  /  REVEAL  /  CLOCK  /  REVIEW     •     ' phase]);
-            if vm.Target && ~strcmp(phase,'revealing'); app.TargetLabel.Text=sprintf('TARGET   %d',vm.Target); else; app.TargetLabel.Text='TARGET   —'; end
+            if strcmp(phase,'rolling'); app.TargetLabel.Text=sprintf('TARGET   %d',app.TargetPreview);
+            elseif vm.Target && ~strcmp(phase,'revealing'); app.TargetLabel.Text=sprintf('TARGET   %d',vm.Target);
+            else; app.TargetLabel.Text='TARGET   —'; end
             app.ClockLabel.Text=sprintf('00:%02d',vm.Seconds);
+            Countdown.Components.Clock.update(app.ClockHand,vm.Seconds);
             for i=1:6
                 if numel(vm.Numbers)>=i && i > 6-vm.RevealedCount; app.TileLabels(i).Text=sprintf('%d',vm.Numbers(i)); else; app.TileLabels(i).Text='—'; end
             end
@@ -119,7 +128,7 @@ classdef GameView < handle
             app.Answer.Enable=strcmp(phase,'playing');
         end
         function deal(app)
-            app.PendingSolution='';
+            app.PendingSolution=''; app.RollCount=0; app.TargetPreview=0;
             app.VM.deal(str2double(app.LargeChoice.Value));
             app.VM.revealNext();
             try
@@ -130,8 +139,19 @@ classdef GameView < handle
             start(app.RevealTimer);
         end
         function revealTick(app)
+            if strcmp(app.VM.Phase,'rolling')
+                app.RollCount=app.RollCount+1; app.TargetPreview=randi([100 999]);
+                if app.RollCount>=4
+                    stop(app.RevealTimer); app.VM.Phase='ready';
+                    app.VM.Message='Your numbers and target are ready. Start the clock when you are ready.';
+                end
+                app.render(); return
+            end
             app.VM.revealNext();
-            if ~strcmp(app.VM.Phase,'revealing'); stop(app.RevealTimer); end
+            if strcmp(app.VM.Phase,'ready')
+                app.TargetPreview=randi([100 999]); app.VM.Phase='rolling';
+                app.VM.Message='Generating the target…';
+            end
         end
         function start(app)
             app.stopAudio();
@@ -187,8 +207,11 @@ classdef GameView < handle
                 app.ClockAudio = [];
             end
         end
-        function openLetters(app)
-            countdownLetters(); delete(app);
+        function switchGame(app,game)
+            if strcmp(game,'Letters'); countdownLetters();
+            elseif strcmp(game,'Match'); countdownMatch();
+            else; return; end
+            delete(app);
         end
         function reset(app)
             app.stopAudio();

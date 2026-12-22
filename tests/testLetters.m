@@ -86,8 +86,8 @@ function testSwitchBetweenGames(testCase)
 app=countdown(); cleanup=onCleanup(@() deleteIfValid(app)); %#ok<NASGU>
 fig=findall(groot,'Type','figure','Name','Countdown — Numbers Game');
 menus=findall(fig,'-isa','matlab.ui.control.DropDown');
-menu=menus(arrayfun(@(x) isequal(x.Items,{'Numbers','Letters'}),menus));
-verifyNotEmpty(testCase,menu); menu.ValueChangedFcn(menu,[]);
+menu=menus(arrayfun(@(x) isequal(x.Items,{'Numbers','Letters','Match'}),menus));
+verifyNotEmpty(testCase,menu); menu.ValueChangedFcn(menu,struct('Value','Letters'));
 lettersFig=findall(groot,'Type','figure','Name','Countdown — Letters Game');
 verifyNotEmpty(testCase,lettersFig);
 close(lettersFig);

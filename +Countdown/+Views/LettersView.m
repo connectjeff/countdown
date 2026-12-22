@@ -9,6 +9,7 @@ classdef LettersView < handle
         Tiles
         PhaseLabel
         ClockLabel
+        ClockHand
         VowelButton
         ConsonantButton
         StartButton
@@ -52,22 +53,25 @@ classdef LettersView < handle
             c=struct('board',[0.035 0.12 0.36],'tile',[0.13 0.29 0.65], ...
                 'white',[1 1 1],'gold',[1 0.80 0.34]);
             app.Figure=uifigure('Name','Countdown — Letters Game', ...
-                'Position',[100 100 1000 740], 'CloseRequestFcn',@(~,~) delete(app));
-            g=uigridlayout(app.Figure,[8 1]); g.RowHeight={50,30,68,90,55,80,'1x',44};
+                'Position',[100 100 1000 800], 'CloseRequestFcn',@(~,~) delete(app));
+            g=uigridlayout(app.Figure,[8 1]); g.RowHeight={50,30,105,90,55,80,'1x',44};
             g.Padding=[22 18 22 18]; g.RowSpacing=8; g.BackgroundColor=c.board;
             top=uigridlayout(g,[1 2]); top.Layout.Row=1; top.BackgroundColor=c.board;
             top.Padding=[0 0 0 0]; top.ColumnWidth={'1x',160};
             title=uilabel(top,'Text','C O U N T D O W N','FontSize',27, ...
                 'FontWeight','bold','FontColor',c.white,'HorizontalAlignment','center'); title.Layout.Column=1;
-            switcher=uidropdown(top,'Items',{'Numbers','Letters'},'Value','Letters', ...
-                'Tooltip','Choose a game','ValueChangedFcn',@(~,~) app.openNumbers()); switcher.Layout.Column=2;
+            switcher=uidropdown(top,'Items',{'Numbers','Letters','Match'},'Value','Letters', ...
+                'Tooltip','Choose a game','ValueChangedFcn',@(~,e) app.switchGame(e.Value)); switcher.Layout.Column=2;
             app.PhaseLabel=uilabel(g,'FontWeight','bold','FontColor',c.gold,'HorizontalAlignment','center'); app.PhaseLabel.Layout.Row=2;
             header=uigridlayout(g,[1 3]); header.Layout.Row=3; header.ColumnWidth={'1x','2x','1x'};
             header.BackgroundColor=c.board; header.Padding=[0 0 0 0];
             label=uilabel(header,'Text','LETTERS ROUND','FontSize',22,'FontWeight','bold', ...
                 'FontColor',c.white,'HorizontalAlignment','center'); label.Layout.Column=2;
-            app.ClockLabel=uilabel(header,'FontSize',24,'FontWeight','bold','FontColor',c.gold, ...
-                'HorizontalAlignment','right'); app.ClockLabel.Layout.Column=3;
+            clockgrid=uigridlayout(header,[1 2]); clockgrid.Layout.Column=3; clockgrid.Padding=[0 0 0 0];
+            clockgrid.ColumnWidth={'1x',70}; clockgrid.BackgroundColor=c.board;
+            app.ClockHand=Countdown.Components.Clock.create(clockgrid); app.ClockHand.Parent.Layout.Column=1;
+            app.ClockLabel=uilabel(clockgrid,'FontSize',20,'FontWeight','bold','FontColor',c.gold, ...
+                'HorizontalAlignment','right'); app.ClockLabel.Layout.Column=2;
             board=uigridlayout(g,[1 9]); board.Layout.Row=4; board.BackgroundColor=c.board;
             board.Padding=[0 0 0 0]; board.ColumnSpacing=8; app.Tiles=gobjects(1,9);
             for k=1:9
@@ -101,6 +105,7 @@ classdef LettersView < handle
             vm=app.VM; phase=vm.Phase;
             app.PhaseLabel.Text=upper(['CHOOSE  /  CLOCK  /  REVIEW     •     ' phase]);
             app.ClockLabel.Text=sprintf('00:%02d',vm.Seconds);
+            Countdown.Components.Clock.update(app.ClockHand,vm.Seconds);
             for k=1:9
                 if k<=numel(vm.Letters); app.Tiles(k).Text=vm.Letters(k); else; app.Tiles(k).Text='—'; end
             end
@@ -204,8 +209,11 @@ classdef LettersView < handle
             if strcmp(app.ClockTimer.Running,'on'); stop(app.ClockTimer); end
             app.Draft=''; app.Answer.Value=''; app.Result=[]; app.ResultError=''; app.VM.reset();
         end
-        function openNumbers(app)
-            countdown(); delete(app);
+        function switchGame(app,game)
+            if strcmp(game,'Numbers'); countdown();
+            elseif strcmp(game,'Match'); countdownMatch();
+            else; return; end
+            delete(app);
         end
     end
 end

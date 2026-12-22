@@ -1,13 +1,13 @@
 # Countdown games for MATLAB
 
-MATLAB-only games inspired by the numbers and letters rounds of the television show *Countdown*. Use the game selector at the top of either board to switch between them.
+MATLAB-only games inspired by the numbers and letters rounds of the television show *Countdown*. Use the game selector at the top of the board to switch between practice rounds and a full match.
 
 ## The two games
 
 - **Numbers:** Select six large and small number tiles, then use arithmetic to get as close as possible to a three-digit target. After 30 seconds, the app scores the calculation and shows a solution.
 - **Letters:** Choose nine vowel and consonant tiles, then find the longest word you can. After 30 seconds, the app scores the word and shows the longest words in its selected word list.
 
-Both games use a Countdown-style board and clock, and automatically evaluate the answer at the end of the round. The letters game uses the open ENABLE word list by default, not the show's Oxford dictionary.
+Both practice games use a Countdown-style board and clock, and automatically evaluate the answer at the end of the round. The letters game uses the open ENABLE word list by default, not the show's Oxford dictionary.
 
 ## How to play: numbers
 
@@ -33,6 +33,14 @@ Use the numbers on the board at most once each; you do not need to use every til
 4. Select **New round** to play again, or choose **Numbers** in the game selector to switch games.
 
 The default list is the public-domain **ENABLE** word-game list. It is a North American list, not Oxford or the show's official dictionary: acceptance, spelling and inflections can differ, and the longest results are only best within the selected list. See [ENABLE attribution](assets/ENABLE-ATTRIBUTION.md). To use another lawfully obtained list, choose **Choose word list** and select a UTF-8 text file containing one word per line. Include all acceptable inflected forms; the app judges the list's words as written and does not implement the show's full dictionary rules. Do not commit a proprietary list to the public repository.
+
+## Full match and conundrum
+
+Select **Match** in the game selector, then choose **Computer** or **Two players** before selecting the first tile. Choose **Full match** for 15 rounds (10 letters, 4 numbers, and a final conundrum) or **Short match** for 5 rounds (2 letters, 2 numbers, and a conundrum). Selection alternates between the players; when it is the computer's turn, it chooses automatically. Select **Next round** after each result to continue, or **New match** to reset the scoreboard.
+
+Enter each contestant's answer while the 30-second clock runs. The longer valid letters answer scores its length (18 points for a nine-letter word); ties score for both players. For numbers, only the closest valid result within ten scores, with points for ties. In computer mode the computer uses the best result found by the solver, so it is a strong opponent. In two-player mode answers are entered on the same screen and are visible to both players.
+
+In the final conundrum, start the clock and buzz with the on-screen button or **A** for Player 1 and **L** for Player 2. The clock pauses while the player enters and submits an answer. A correct answer earns 10 points; after a wrong answer the other contestant may buzz while time remains. The game then reveals the answer and final score. The conundrum is generated from the included ENABLE list and has a unique answer within that list, which can differ from the show's Oxford-based adjudication.
 
 ## Requirements and starting the game
 
