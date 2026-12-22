@@ -1,0 +1,16 @@
+Third-party asset notice: game-show-countdown-30s.mp3
+
+Source: "Game Show Countdown Timer", Soundza
+https://soundza.com/sound/game-show-countdown-timer
+
+The source listing describes the sound's origin as CC0; Soundza makes its
+sounds available under the Soundza Standard License. This project's file is
+an approximately 30-second tempo-adjusted version of the 36.5-second preview.
+The sound is not covered by this repository's MIT license.
+
+Soundza permits inclusion in an application and its public source repository
+under its license, subject to restrictions on reuse. In particular, recipients
+may use the sound as part of this application and its builds, forks, and mods,
+but not as a standalone sound or in unrelated projects under that license.
+See the complete license and its other terms:
+https://soundza.com/license

@@ -1,0 +1,4 @@
+.DS_Store
+*.asv
+*.autosave
+matlab_crash_dump.*
