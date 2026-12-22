@@ -2,6 +2,13 @@
 
 MATLAB-only games inspired by the numbers and letters rounds of the television show *Countdown*. Use the game selector at the top of either board to switch between them.
 
+## The two games
+
+- **Numbers:** Select six large and small number tiles, then use arithmetic to get as close as possible to a three-digit target. After 30 seconds, the app scores the calculation and shows a solution.
+- **Letters:** Choose nine vowel and consonant tiles, then find the longest word you can. After 30 seconds, the app scores the word and shows the longest words in its selected word list.
+
+Both games use a Countdown-style board and clock, and automatically evaluate the answer at the end of the round. The letters game uses the open ENABLE word list by default, not the show's Oxford dictionary.
+
 ## How to play: numbers
 
 1. Choose how many **large numbers** to use, from 0 to 4, and select **Reveal numbers**. The remaining tiles are small numbers. The six tiles appear one at a time from right to left, followed by a target from 100 to 999.
@@ -45,7 +52,7 @@ The solver uses MATLAB's `backgroundPool` and `parfeval`. According to [MathWork
 
 ## How the app was built
 
-The app is written in MATLAB `.m` files, with no App Designer `.mlapp` file or web interface. Its `uifigure` interface uses grid layouts, timers to reveal the number tiles and update the clock, and `audioplayer` for the clock effect. The game model handles tile selection, arithmetic rules, scoring, and the solution search; a view model manages the round's state; and a view builds and updates the controls.
+The app is written in MATLAB `.m` files, with no App Designer `.mlapp` file or web interface. Its `uifigure` interface uses grid layouts, timers to reveal the number tiles and update the clock, and `audioplayer` for the clock effect. Each game has its own model, view model, and view for its rules, round state, and interface.
 
 The numbers answer parser accepts the arithmetic operators above without executing arbitrary MATLAB code. For letters, separate shuffled, frequency-weighted vowel and consonant piles supply the tiles, and a background word-list search finds all longest eligible words. A background search explores legal combinations of the selected tiles, keeping the interface responsive while looking for an exact or closest result. The code, tests, and documentation are stored as text files suitable for version control.
 
@@ -53,7 +60,7 @@ The clock effect is a tempo-adjusted version of [Game Show Countdown Timer](http
 
 ## Acknowledgments
 
-This independent project is inspired by the numbers round of the British television show [*Countdown*](https://wiki.apterous.org/Countdown). The show is based on the French game *Des chiffres et des lettres*, created by **Armand Jammot**; **Marcel Stellman** brought the format to Britain. We acknowledge their contributions and the many people who developed and presented the shows.
+This independent project is inspired by the numbers and letters rounds of the British television show [*Countdown*](https://wiki.apterous.org/Countdown). The show is based on the French game *Des chiffres et des lettres*, created by **Armand Jammot**; **Marcel Stellman** brought the format to Britain. We acknowledge their contributions and the many people who developed and presented the shows.
 
 This project is not affiliated with or endorsed by the show's creators, producers, or broadcasters. It does not include the show's original music or official assets.
 
