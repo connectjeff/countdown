@@ -16,6 +16,16 @@ Both practice games use a Countdown-style board and clock, and automatically eva
 3. When time expires, the app automatically judges the expression currently in the field. A blank or invalid expression scores zero. The app shows your result, its distance from the target, your points, and an exact solution or the closest result found by its solver.
 4. Select **New round** to play again.
 
+**Numbers selection and reveal**
+
+| Choose the number of large tiles | The board and target are revealed |
+| --- | --- |
+| ![Numbers game before selecting tiles](docs/screenshots/numbers-selection.png) | ![Numbers game with six tiles and target revealed](docs/screenshots/numbers-ready.png) |
+
+**After the clock:** the app scores the calculation and shows a solution.
+
+![Numbers game result with score and solution](docs/screenshots/numbers-results.png)
+
 Use the numbers on the board at most once each; you do not need to use every tile. You may use `+`, `-`, `*`, `/`, and parentheses. Every intermediate result must be a positive whole number, so division must be exact. The large-number pool contains 25, 50, 75, and 100; the small-number pool contains two copies each of 1 through 10. Tiles are drawn without replacement.
 
 | Distance from target | Points |
@@ -32,15 +42,37 @@ Use the numbers on the board at most once each; you do not need to use every til
 3. At zero, the app checks the word against the selected word list and displays the score and all longest words it found. A valid word earns one point per letter, or 18 points for nine letters. Invalid or blank words score zero.
 4. Select **New round** to play again, or choose **Numbers** in the game selector to switch games.
 
+**Letters selection and result**
+
+| Choose vowels and consonants | See the score and longest words |
+| --- | --- |
+| ![Letters game while choosing vowels and consonants](docs/screenshots/letters-selection.png) | ![Letters game result showing an accepted word and longest words](docs/screenshots/letters-results.png) |
+
 The default list is the public-domain **ENABLE** word-game list. It is a North American list, not Oxford or the show's official dictionary: acceptance, spelling and inflections can differ, and the longest results are only best within the selected list. See [ENABLE attribution](assets/ENABLE-ATTRIBUTION.md). To use another lawfully obtained list, choose **Choose word list** and select a UTF-8 text file containing one word per line. Include all acceptable inflected forms; the app judges the list's words as written and does not implement the show's full dictionary rules. Do not commit a proprietary list to the public repository.
 
 ## Full match and conundrum
 
 Select **Match** in the game selector, then choose **Computer** or **Two players** before selecting the first tile. Choose **Full match** for 15 rounds (10 letters, 4 numbers, and a final conundrum) or **Short match** for 5 rounds (2 letters, 2 numbers, and a conundrum). Selection alternates between the players; when it is the computer's turn, it chooses automatically. Select **Next round** after each result to continue, or **New match** to reset the scoreboard.
 
+**Match board and scoreboard**
+
+| Select the tiles | Play against the clock |
+| --- | --- |
+| ![Match board after the letters have been selected](docs/screenshots/match-ready.png) | ![Match board with the clock running](docs/screenshots/match-playing.png) |
+
+![Completed match round showing the scoreboard and longest words](docs/screenshots/match-results.png)
+
 Enter each contestant's answer while the 30-second clock runs. The longer valid letters answer scores its length (18 points for a nine-letter word); ties score for both players. For numbers, only the closest valid result within ten scores, with points for ties. In computer mode the computer uses the best result found by the solver, so it is a strong opponent. In two-player mode answers are entered on the same screen and are visible to both players.
 
 In the final conundrum, start the clock and buzz with the on-screen button or **A** for Player 1 and **L** for Player 2. The clock pauses while the player enters and submits an answer. A correct answer earns 10 points; after a wrong answer the other contestant may buzz while time remains. The game then reveals the answer and final score. The conundrum is generated from the included ENABLE list and has a unique answer within that list, which can differ from the show's Oxford-based adjudication.
+
+**Conundrum**
+
+| Nine-letter anagram ready to play | A player buzzes and enters an answer |
+| --- | --- |
+| ![Conundrum board before the clock starts](docs/screenshots/conundrum-ready.png) | ![Conundrum paused after a player buzzes](docs/screenshots/conundrum-buzz.png) |
+
+![Conundrum result showing the answer and final score](docs/screenshots/conundrum-results.png)
 
 ## Requirements and starting the game
 
